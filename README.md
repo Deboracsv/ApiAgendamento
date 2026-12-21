@@ -72,3 +72,34 @@ No terminal, dentro da pasta do projeto:
 ```
 
 A API será iniciada localmente.
+
+## Endpoints da API
+
+A API utiliza o formato JSON para enviar e receber dados.
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/auth/login` | Realiza autenticação e retorna o token JWT |
+| GET | `/pacientes` | Lista pacientes |
+| POST | `/pacientes` | Cadastra paciente |
+| GET | `/pacientes/{id}` | Busca paciente por ID |
+| PUT | `/pacientes/{id}` | Atualiza paciente |
+| DELETE | `/pacientes/{id}` | Exclui paciente |
+| GET | `/profissionais` | Lista profissionais |
+| POST | `/profissionais` | Cadastra profissional |
+| GET | `/especialidades` | Lista especialidades |
+| POST | `/especialidades` | Cadastra especialidade |
+| GET | `/agendamentos` | Lista agendamentos |
+| POST | `/agendamentos` | Cadastra agendamento |
+| PATCH | `/agendamentos/{id}/cancelar` | Cancela agendamento |
+
+## Controle de acesso
+
+A API utiliza autenticação JWT e controle de acesso baseado em perfis.
+
+| Perfil | Permissões |
+|---|---|
+| ADMIN | Acesso a todos os endpoints |
+| RECEPCIONISTA | Acesso a pacientes e agendamentos |
+
+O endpoint `/auth/login` é público e não exige autenticação.
